@@ -35,11 +35,14 @@ function ThemeSwitch(props) {
       : `${styles.handle} ${styles.lightMode}`;
 
   return (
-    <>
-      <div className={styles.switchContainer} onClick={changeTheme}>
-        <span className={getHandleKlass()}>{getThemeIcon()}</span>
-      </div>
-    </>
+    <div
+      className={styles.switchContainer}
+      onClick={changeTheme}
+      role="button"
+      aria-label="Toggle theme"
+    >
+      <span className={getHandleKlass()}>{getThemeIcon()}</span>
+    </div>
   );
 }
 export default withTheme(ThemeSwitch);
