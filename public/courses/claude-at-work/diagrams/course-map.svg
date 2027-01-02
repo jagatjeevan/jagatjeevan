@@ -1,1 +1,185 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" role="img" font-family="sans-serif" font-size="16"><title>Course map</title><desc>Models and context, then Tasks and prompting, then Checking output, then Workflows, then Configuration, then Responsible use.</desc><rect x="20" y="5" width="320" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="180" y="33" text-anchor="middle" fill="#111827">Models and context</text><path d="M180 49v26m-6-8 6 8 6-8" fill="none" stroke="#6b7280" stroke-width="2"/><rect x="20" y="75" width="320" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="180" y="103" text-anchor="middle" fill="#111827">Tasks and prompting</text><path d="M180 119v26m-6-8 6 8 6-8" fill="none" stroke="#6b7280" stroke-width="2"/><rect x="20" y="145" width="320" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="180" y="173" text-anchor="middle" fill="#111827">Checking output</text><path d="M180 189v26m-6-8 6 8 6-8" fill="none" stroke="#6b7280" stroke-width="2"/><rect x="20" y="215" width="320" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="180" y="243" text-anchor="middle" fill="#111827">Workflows</text><path d="M180 259v26m-6-8 6 8 6-8" fill="none" stroke="#6b7280" stroke-width="2"/><rect x="20" y="285" width="320" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="180" y="313" text-anchor="middle" fill="#111827">Configuration</text><path d="M180 329v26m-6-8 6 8 6-8" fill="none" stroke="#6b7280" stroke-width="2"/><rect x="20" y="355" width="320" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="180" y="383" text-anchor="middle" fill="#111827">Responsible use</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 260" width="100%" height="auto" role="img">
+	<title>
+		Course map
+	</title>
+	<desc>
+		Models and context, then Tasks and prompting, then Checking output, then Workflows, then Configuration, then Responsible use.
+	</desc>
+	<defs>
+		<!-- Soft drop shadow for inner cards -->
+		<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+			<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
+		</filter>
+		<!-- Subtle inner card background gradient -->
+		<linearGradient id="innerBg" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ffffff" />
+			<stop offset="100%" stop-color="#f1f5f9" />
+		</linearGradient>
+		<!-- Top accent bar gradients -->
+		<linearGradient id="accent1" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#3b82f6" />
+			<stop offset="100%" stop-color="#60a5fa" />
+		</linearGradient>
+		<linearGradient id="accent2" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#4f46e5" />
+			<stop offset="100%" stop-color="#818cf8" />
+		</linearGradient>
+		<linearGradient id="accent3" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#6366f1" />
+			<stop offset="100%" stop-color="#a855f7" />
+		</linearGradient>
+		<linearGradient id="accent4" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#4338ca" />
+			<stop offset="100%" stop-color="#6366f1" />
+		</linearGradient>
+		<linearGradient id="accent5" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0284c7" />
+			<stop offset="100%" stop-color="#38bdf8" />
+		</linearGradient>
+		<linearGradient id="accent6" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0d9488" />
+			<stop offset="100%" stop-color="#2dd4bf" />
+		</linearGradient>
+		<style>
+			.step { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; fill: #64748b; text-anchor: middle; }
+			.title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+		</style>
+	</defs>
+	<!-- ================= CARD 1: Models and context ================= -->
+	<g transform="translate(20, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 L 20 0 A 20 20 0 0 0 0 20 L 0 200 A 20 20 0 0 0 20 220 L 160 220 A 20 20 0 0 0 180 200 L 180 125" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent1)" />
+		<!-- Icon: Layers / Models & Context -->
+		<g transform="translate(74, 48)" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eff6ff" stroke="none" />
+			<polygon points="16 6 26 11 16 16 6 11 16 6" />
+			<polyline points="6 16 16 21 26 16" />
+			<polyline points="6 21 16 26 26 21" />
+		</g>
+		<text x="90" y="114" class="step">
+			Step 01
+		</text>
+		<text x="90" y="142" class="title">
+			Models and
+		</text>
+		<text x="90" y="162" class="title">
+			context
+		</text>
+	</g>
+	<!-- Connector 1 -> 2 -->
+	<path d="M 200 130 L 222 130 M 215 123 L 223 130 L 215 137" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<!-- ================= CARD 2: Tasks and prompting ================= -->
+	<g transform="translate(238, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 L 20 0 A 20 20 0 0 0 0 20 L 0 200 A 20 20 0 0 0 20 220 L 160 220 A 20 20 0 0 0 180 200 L 180 125" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent2)" />
+		<!-- Icon: Terminal / Tasks & Prompting -->
+		<g transform="translate(74, 48)" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eef2ff" stroke="none" />
+			<rect x="5" y="7" width="22" height="18" rx="3" />
+			<polyline points="10 13 13 16 10 19" />
+			<line x1="16" y1="19" x2="21" y2="19" />
+		</g>
+		<text x="90" y="114" class="step">
+			Step 02
+		</text>
+		<text x="90" y="142" class="title">
+			Tasks and
+		</text>
+		<text x="90" y="162" class="title">
+			prompting
+		</text>
+	</g>
+	<!-- Connector 2 -> 3 -->
+	<path d="M 418 130 L 440 130 M 433 123 L 441 130 L 433 137" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<!-- ================= CARD 3: Checking output ================= -->
+	<g transform="translate(456, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 L 20 0 A 20 20 0 0 0 0 20 L 0 200 A 20 20 0 0 0 20 220 L 160 220 A 20 20 0 0 0 180 200 L 180 125" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent3)" />
+		<!-- Icon: Check Circle / Checking Output -->
+		<g transform="translate(74, 48)" stroke="#6366f1" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f5f3ff" stroke="none" />
+			<circle cx="16" cy="16" r="10" />
+			<polyline points="12 16 15 19 21 13" />
+		</g>
+		<text x="90" y="114" class="step">
+			Step 03
+		</text>
+		<text x="90" y="142" class="title">
+			Checking
+		</text>
+		<text x="90" y="162" class="title">
+			output
+		</text>
+	</g>
+	<!-- Connector 3 -> 4 -->
+	<path d="M 636 130 L 658 130 M 651 123 L 659 130 L 651 137" fill="none" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<!-- ================= CARD 4: Workflows ================= -->
+	<g transform="translate(674, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 L 20 0 A 20 20 0 0 0 0 20 L 0 200 A 20 20 0 0 0 20 220 L 160 220 A 20 20 0 0 0 180 200 L 180 125" fill="none" stroke="#4338ca" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent4)" />
+		<!-- Icon: Connected Nodes / Workflows -->
+		<g transform="translate(74, 48)" stroke="#4338ca" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eef2ff" stroke="none" />
+			<rect x="6" y="7" width="7" height="7" rx="1.5" />
+			<rect x="19" y="18" width="7" height="7" rx="1.5" />
+			<path d="M13 10.5h3a2 2 0 0 1 2 2v9h1" />
+		</g>
+		<text x="90" y="114" class="step">
+			Step 04
+		</text>
+		<text x="90" y="150" class="title">
+			Workflows
+		</text>
+	</g>
+	<!-- Connector 4 -> 5 -->
+	<path d="M 854 130 L 876 130 M 869 123 L 877 130 L 869 137" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<!-- ================= CARD 5: Configuration ================= -->
+	<g transform="translate(892, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 L 20 0 A 20 20 0 0 0 0 20 L 0 200 A 20 20 0 0 0 20 220 L 160 220 A 20 20 0 0 0 180 200 L 180 125" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent5)" />
+		<!-- Icon: Sliders / Configuration -->
+		<g transform="translate(74, 48)" stroke="#0284c7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0f9ff" stroke="none" />
+			<line x1="7" y1="10" x2="25" y2="10" />
+			<line x1="7" y1="16" x2="25" y2="16" />
+			<line x1="7" y1="22" x2="25" y2="22" />
+			<circle cx="12" cy="10" r="2" fill="#f0f9ff" />
+			<circle cx="20" cy="16" r="2" fill="#f0f9ff" />
+			<circle cx="14" cy="22" r="2" fill="#f0f9ff" />
+		</g>
+		<text x="90" y="114" class="step">
+			Step 05
+		</text>
+		<text x="90" y="150" class="title">
+			Configuration
+		</text>
+	</g>
+	<!-- Connector 5 -> 6 -->
+	<path d="M 1072 130 L 1094 130 M 1087 123 L 1095 130 L 1087 137" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<!-- ================= CARD 6: Responsible use ================= -->
+	<g transform="translate(1110, 20)">
+		<rect x="0" y="0" width="180" height="220" rx="20" fill="none" stroke="#0d9488" stroke-width="2" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent6)" />
+		<!-- Icon: Shield Check / Responsible Use -->
+		<g transform="translate(74, 48)" stroke="#0d9488" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0fdfa" stroke="none" />
+			<path d="M16 6l8 3.5v6c0 5.2-3.4 9.8-8 11.5-4.6-1.7-8-6.3-8-11.5v-6L16 6z" />
+			<polyline points="12.5 16 15 18.5 20 13.5" />
+		</g>
+		<text x="90" y="114" class="step">
+			Step 06
+		</text>
+		<text x="90" y="142" class="title">
+			Responsible
+		</text>
+		<text x="90" y="162" class="title">
+			use
+		</text>
+	</g>
+</svg>

@@ -1,38 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 270" role="img" aria-labelledby="title description">
-  <title id="title">A pandas analysis workflow</title>
-  <desc id="description">A tabular analysis reads data, inspects its structure, selects and cleans records, transforms and groups values, then validates and communicates a result.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#536878"/>
-    </marker>
-    <style>
-      .canvas { fill: #f3f6f7; }
-      .node { fill: #fff; stroke: #536878; stroke-width: 2; rx: 14; }
-      .accent { fill: #e7f6f1; stroke: #27765e; stroke-width: 2; rx: 14; }
-      .label { font: 600 18px system-ui, sans-serif; fill: #172b3a; text-anchor: middle; }
-      .text { font: 15px system-ui, sans-serif; fill: #344c5d; text-anchor: middle; }
-      .line { stroke: #536878; stroke-width: 2.5; marker-end: url(#arrow); }
-    </style>
-  </defs>
-  <rect class="canvas" width="980" height="270" rx="20"/>
-  <rect class="node" x="20" y="76" width="150" height="100"/>
-  <text class="label" x="95" y="116">Read</text>
-  <text class="text" x="95" y="145">CSV / table</text>
-  <rect class="node" x="210" y="76" width="150" height="100"/>
-  <text class="label" x="285" y="116">Inspect</text>
-  <text class="text" x="285" y="145">shape / types</text>
-  <rect class="node" x="400" y="76" width="150" height="100"/>
-  <text class="label" x="475" y="116">Select &amp; clean</text>
-  <text class="text" x="475" y="145">rows / missing</text>
-  <rect class="accent" x="590" y="76" width="150" height="100"/>
-  <text class="label" x="665" y="116">Transform</text>
-  <text class="text" x="665" y="145">derive / group</text>
-  <rect class="node" x="780" y="76" width="180" height="100"/>
-  <text class="label" x="870" y="116">Validate &amp; share</text>
-  <text class="text" x="870" y="145">check / explain</text>
-  <path class="line" d="M170 126 H202"/>
-  <path class="line" d="M360 126 H392"/>
-  <path class="line" d="M550 126 H582"/>
-  <path class="line" d="M740 126 H772"/>
-  <text class="text" x="490" y="225">Keep the data decisions visible so results can be interpreted and checked.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1102 295" width="1102" height="295" role="img" aria-labelledby="diagram-title diagram-description">
+	<title id="diagram-title">A pandas analysis workflow</title>
+	<desc id="diagram-description">
+		A tabular analysis reads data, inspects its structure, selects and cleans records, transforms
+		and groups values, then validates and communicates a result.
+	</desc>
+	<defs>
+		<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+			<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
+		</filter>
+		<linearGradient id="innerBackground" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ffffff" />
+			<stop offset="100%" stop-color="#f1f5f9" />
+		</linearGradient>
+		<linearGradient id="transformBackground" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#f0fdfa" />
+			<stop offset="100%" stop-color="#ccfbf1" />
+		</linearGradient>
+		<linearGradient id="accentRead" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#3b82f6" />
+			<stop offset="100%" stop-color="#60a5fa" />
+		</linearGradient>
+		<linearGradient id="accentInspect" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#4f46e5" />
+			<stop offset="100%" stop-color="#818cf8" />
+		</linearGradient>
+		<linearGradient id="accentClean" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0284c7" />
+			<stop offset="100%" stop-color="#38bdf8" />
+		</linearGradient>
+		<linearGradient id="accentTransform" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0d9488" />
+			<stop offset="100%" stop-color="#2dd4bf" />
+		</linearGradient>
+		<linearGradient id="accentValidate" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#3b82f6" />
+			<stop offset="100%" stop-color="#60a5fa" />
+		</linearGradient>
+		<style>
+			.step { fill: #64748b; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-anchor: middle; text-transform: uppercase; }
+			.title { fill: #1e293b; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14.5px; font-weight: 700; text-anchor: middle; }
+			.sub { fill: #475569; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11.5px; font-weight: 500; text-anchor: middle; }
+			.caption { fill: #334155; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13.5px; font-weight: 500; text-anchor: middle; }
+		</style>
+	</defs>
+
+	<g transform="translate(20, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentRead)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eff6ff" stroke="none" />
+			<path d="M9 7h12l4 4v18H9zM21 7v5h5M13 17h8m-8 5h8" />
+		</g>
+		<text x="90" y="114" class="step">Step 01</text>
+		<text x="90" y="142" class="title">Read</text>
+		<text x="90" y="166" class="sub">CSV / table</text>
+	</g>
+	<path d="M 200 130 L 222 130 M 215 123 L 223 130 L 215 137" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+	<g transform="translate(238, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentInspect)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eef2ff" stroke="none" />
+			<circle cx="14" cy="14" r="8" />
+			<path d="m20 20 6 6" />
+		</g>
+		<text x="90" y="114" class="step">Step 02</text>
+		<text x="90" y="142" class="title">Inspect</text>
+		<text x="90" y="166" class="sub">shape / types</text>
+	</g>
+	<path d="M 418 130 L 440 130 M 433 123 L 441 130 L 433 137" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+	<g transform="translate(456, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentClean)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#0284c7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0f9ff" stroke="none" />
+			<path d="M7 8h18l-7 8v7l-4 2v-9z" />
+			<path d="m16 13 3 3 5-6" />
+		</g>
+		<text x="90" y="114" class="step">Step 03</text>
+		<text x="90" y="142" class="title">Select &amp; clean</text>
+		<text x="90" y="166" class="sub">rows / missing</text>
+	</g>
+	<path d="M 636 130 L 658 130 M 651 123 L 659 130 L 651 137" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+	<g transform="translate(674, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#transformBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentTransform)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#0d9488" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#ffffff" stroke="none" />
+			<rect x="6" y="7" width="20" height="18" rx="2" />
+			<path d="M16 7v18M6 16h20" />
+		</g>
+		<text x="90" y="114" class="step">Step 04</text>
+		<text x="90" y="142" class="title">Transform</text>
+		<text x="90" y="166" class="sub">derive / group</text>
+	</g>
+	<path d="M 854 130 L 876 130 M 869 123 L 877 130 L 869 137" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+	<g transform="translate(892, 20)">
+		<rect x="0" y="0" width="180" height="220" rx="20" fill="none" stroke="#3b82f6" stroke-width="2" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentValidate)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eff6ff" stroke="none" />
+			<path d="M7 26V9m0 17h19M11 22v-5h4v5m3 0V12h4v10m3 0v-8h4" />
+			<path d="m20 8 3 3 5-6" />
+		</g>
+		<text x="90" y="114" class="step">Step 05</text>
+		<text x="90" y="142" class="title">Validate &amp; share</text>
+		<text x="90" y="166" class="sub">check / explain</text>
+	</g>
+
+	<text x="551" y="272" class="caption">
+		Keep the data decisions visible so results can be interpreted and checked.
+	</text>
 </svg>

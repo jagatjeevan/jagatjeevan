@@ -1,9 +1,9 @@
-@import './variables';
-@import './layout';
-@import './scrollbar';
-@import './selection';
-@import './footer';
-@import './razorpay';
+@use './variables' as *;
+@use './layout';
+@use './scrollbar';
+@use './selection';
+@use './footer';
+@use './razorpay';
 
 :root {
   color-scheme: dark;

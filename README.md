@@ -22,6 +22,25 @@ The course file's YAML frontmatter supplies `title`, `description`, `level`, `au
 
 The site generates `/courses`, `/courses/<course-slug>`, and `/courses/<course-slug>/<chapter-slug>` from these files. Select chapter text to open the comment action, then submit the note to save it. Closing the drawer before submission discards unsaved changes. Use the persistent Notes button to view comments on highlights in this chapter or across the course. Comments link back to their chapter and highlighted passage. Highlights and their submitted comments are stored in the browser's local storage and are not synced between devices.
 
+## SVG diagram authoring skill
+
+Use the `/svg-diagram-authoring` skill to create a responsive, accessible, standalone SVG for a course roadmap, workflow, or other flow diagram. Describe the steps, decisions, branches, and loops, and specify the desired output path. For example:
+
+```text
+/svg-diagram-authoring
+Create a workflow from request intake through validation to human review.
+Show separate approved and revise paths, with revise looping back to validation.
+Save it as public/courses/my-course/diagrams/review-workflow.svg.
+```
+
+For course diagrams, save SVGs under `public/courses/<course-slug>/diagrams/` and reference them in `course.md` or a chapter with ordinary Markdown image syntax and descriptive alt text:
+
+```md
+![A workflow moves from request intake through validation to human review, then follows approved or revise paths.](/courses/my-course/diagrams/review-workflow.svg)
+```
+
+The skill creates the SVG directly using the shared visual conventions; there is no separate generator command or data format.
+
 ## Blog authoring skill
 
 The workspace includes a `/blog-authoring` skill at `.github/skills/blog-authoring/SKILL.md`. In Copilot Chat, invoke it with the source URLs and any topic, audience, or title guidance:

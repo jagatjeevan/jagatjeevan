@@ -1,44 +1,176 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title description">
-  <title id="title">Human-reviewed AI workflow</title>
-  <desc id="description">A scoped trigger and inputs flow through AI-assisted processing and validation to human review. Only approved output reaches a consequential action, with monitoring throughout.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#536878"/>
-    </marker>
-    <style>
-      .box { fill: #f4f7f9; stroke: #536878; stroke-width: 2; rx: 12; }
-      .gate { fill: #fff4dc; stroke: #a36800; stroke-width: 2; rx: 12; }
-      .text { font: 600 18px system-ui, sans-serif; fill: #172b3a; text-anchor: middle; }
-      .sub { font: 14px system-ui, sans-serif; fill: #344c5d; text-anchor: middle; }
-      .arrow { stroke: #536878; stroke-width: 2.5; marker-end: url(#arrow); }
-      .monitor { fill: none; stroke: #73899a; stroke-width: 2; stroke-dasharray: 7 6; }
-    </style>
-  </defs>
-  <rect class="box" x="25" y="83" width="160" height="100"/>
-  <text class="text" x="105" y="121">Trigger</text>
-  <text class="sub" x="105" y="148">Scoped inputs</text>
-
-  <rect class="box" x="225" y="83" width="175" height="100"/>
-  <text class="text" x="312" y="121">AI-assisted</text>
-  <text class="sub" x="312" y="148">Process and draft</text>
-
-  <rect class="box" x="440" y="83" width="155" height="100"/>
-  <text class="text" x="517" y="121">Validate</text>
-  <text class="sub" x="517" y="148">Rules and checks</text>
-
-  <rect class="gate" x="635" y="83" width="155" height="100"/>
-  <text class="text" x="712" y="121">Human review</text>
-  <text class="sub" x="712" y="148">Approve or stop</text>
-
-  <rect class="box" x="830" y="83" width="110" height="100"/>
-  <text class="text" x="885" y="121">Action</text>
-  <text class="sub" x="885" y="148">If approved</text>
-
-  <path class="arrow" d="M185 133 H218"/>
-  <path class="arrow" d="M400 133 H433"/>
-  <path class="arrow" d="M595 133 H628"/>
-  <path class="arrow" d="M790 133 H823"/>
-  <path class="monitor" d="M45 220 H920"/>
-  <path class="monitor" d="M105 183 V220 M312 183 V220 M517 183 V220 M712 183 V220 M885 183 V220"/>
-  <text class="sub" x="480" y="255">Monitor runs, errors, access, and outcomes</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1102 315" width="100%" height="auto" role="img" aria-labelledby="title description">
+	<title id="title">
+		Human-reviewed AI workflow
+	</title>
+	<desc id="description">
+		A scoped trigger and inputs flow through AI-assisted processing and validation to human review. Only approved output reaches a consequential action, with monitoring throughout.
+	</desc>
+	<defs>
+		<!-- Soft drop shadow for inner cards -->
+		<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+			<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
+		</filter>
+		<!-- Subtle inner card background gradient -->
+		<linearGradient id="innerBg" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ffffff" />
+			<stop offset="100%" stop-color="#f1f5f9" />
+		</linearGradient>
+		<!-- Highlighted amber gate card background for Card 4 (Human review) -->
+		<linearGradient id="gateBg" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#fffbeb" />
+			<stop offset="100%" stop-color="#fef3c7" />
+		</linearGradient>
+		<!-- Top accent bar gradients -->
+		<linearGradient id="accent1" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#3b82f6" />
+			<stop offset="100%" stop-color="#60a5fa" />
+		</linearGradient>
+		<linearGradient id="accent2" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#4f46e5" />
+			<stop offset="100%" stop-color="#818cf8" />
+		</linearGradient>
+		<linearGradient id="accent3" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0284c7" />
+			<stop offset="100%" stop-color="#38bdf8" />
+		</linearGradient>
+		<linearGradient id="accentGate" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#d97706" />
+			<stop offset="100%" stop-color="#fbbf24" />
+		</linearGradient>
+		<linearGradient id="accent5" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0d9488" />
+			<stop offset="100%" stop-color="#2dd4bf" />
+		</linearGradient>
+		<style>
+			.step { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; fill: #64748b; text-anchor: middle; }
+			.title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+			.sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 11.5px; font-weight: 500; fill: #475569; text-anchor: middle; }
+			.monitor-line { fill: none; stroke: #94a3b8; stroke-width: 1.8; stroke-dasharray: 6 5; }
+			.monitor-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 500; fill: #475569; text-anchor: middle; }
+		</style>
+	</defs>
+	<!-- ================= CARD 1: Trigger ================= -->
+	<g transform="translate(20, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 L 20 0 A 20 20 0 0 0 0 20 L 0 200 A 20 20 0 0 0 20 220 L 160 220 A 20 20 0 0 0 180 200 L 180 125" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent1)" />
+		<!-- Icon: Zap / Trigger -->
+		<g transform="translate(74, 44)" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eff6ff" stroke="none" />
+			<polygon points="17 6 8 18 16 18 15 26 24 14 16 14 17 6" />
+		</g>
+		<text x="90" y="108" class="step">
+			Step 01
+		</text>
+		<text x="90" y="136" class="title">
+			Trigger
+		</text>
+		<text x="90" y="164" class="sub">
+			Scoped inputs
+		</text>
+	</g>
+	<!-- Connector 1 -> 2 -->
+	<path d="M 200 130 L 222 130 M 215 123 L 223 130 L 215 137" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<!-- ================= CARD 2: AI-assisted ================= -->
+	<g transform="translate(238, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 L 20 0 A 20 20 0 0 0 0 20 L 0 200 A 20 20 0 0 0 20 220 L 160 220 A 20 20 0 0 0 180 200 L 180 125" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent2)" />
+		<!-- Icon: Sparkles / AI-assisted -->
+		<g transform="translate(74, 44)" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eef2ff" stroke="none" />
+			<path d="M14 6l1.8 5.2L21 13l-5.2 1.8L14 20l-1.8-5.2L7 13l5.2-1.8L14 6z" />
+			<path d="M22 18l.9 2.6L25.5 21.5l-2.6.9L22 25l-.9-2.6-2.6-.9 2.6-.9L22 18z" />
+		</g>
+		<text x="90" y="108" class="step">
+			Step 02
+		</text>
+		<text x="90" y="136" class="title">
+			AI-assisted
+		</text>
+		<text x="90" y="164" class="sub">
+			Process and draft
+		</text>
+	</g>
+	<!-- Connector 2 -> 3 -->
+	<path d="M 418 130 L 440 130 M 433 123 L 441 130 L 433 137" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<!-- ================= CARD 3: Validate ================= -->
+	<g transform="translate(456, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 L 20 0 A 20 20 0 0 0 0 20 L 0 200 A 20 20 0 0 0 20 220 L 160 220 A 20 20 0 0 0 180 200 L 180 125" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent3)" />
+		<!-- Icon: Check Circle / Validate -->
+		<g transform="translate(74, 44)" stroke="#0284c7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0f9ff" stroke="none" />
+			<circle cx="16" cy="16" r="10" />
+			<polyline points="12 16 15 19 21 13" />
+		</g>
+		<text x="90" y="108" class="step">
+			Step 03
+		</text>
+		<text x="90" y="136" class="title">
+			Validate
+		</text>
+		<text x="90" y="164" class="sub">
+			Rules and checks
+		</text>
+	</g>
+	<!-- Connector 3 -> 4 -->
+	<path d="M 636 130 L 658 130 M 651 123 L 659 130 L 651 137" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<!-- ================= CARD 4: Human review (Amber Gate) ================= -->
+	<g transform="translate(674, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 L 20 0 A 20 20 0 0 0 0 20 L 0 200 A 20 20 0 0 0 20 220 L 160 220 A 20 20 0 0 0 180 200 L 180 125" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#gateBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accentGate)" />
+		<!-- Icon: User Check / Human review -->
+		<g transform="translate(74, 44)" stroke="#b45309" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#ffffff" stroke="none" />
+			<circle cx="13" cy="11" r="3.5" />
+			<path d="M7 23v-1.5A4.5 4.5 0 0 1 11.5 17h3a4.5 4.5 0 0 1 3 1.2" />
+			<polyline points="19 21 21 23 25 19" />
+		</g>
+		<text x="90" y="108" class="step" style="fill:#b45309;">
+			Gate 04
+		</text>
+		<text x="90" y="136" class="title">
+			Human review
+		</text>
+		<text x="90" y="164" class="sub" style="fill:#92400e;">
+			Approve or stop
+		</text>
+	</g>
+	<!-- Connector 4 -> 5 -->
+	<path d="M 854 130 L 876 130 M 869 123 L 877 130 L 869 137" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<!-- ================= CARD 5: Action ================= -->
+	<g transform="translate(892, 20)">
+		<rect x="0" y="0" width="180" height="220" rx="20" fill="none" stroke="#0d9488" stroke-width="2" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBg)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 L 156 10 A 14 14 0 0 1 170 24 Z" fill="url(#accent5)" />
+		<!-- Icon: Play / Action -->
+		<g transform="translate(74, 44)" stroke="#0d9488" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0fdfa" stroke="none" />
+			<circle cx="16" cy="16" r="10" />
+			<polygon points="14 12 21 16 14 20 14 12" fill="#0d9488" />
+		</g>
+		<text x="90" y="108" class="step">
+			Step 05
+		</text>
+		<text x="90" y="136" class="title">
+			Action
+		</text>
+		<text x="90" y="164" class="sub">
+			If approved
+		</text>
+	</g>
+	<!-- ================= BOTTOM MONITORING BUS ================= -->
+	<path class="monitor-line" d="M 45 266 H 1057" />
+	<path class="monitor-line" d="M 110 240 V 266 M 328 240 V 266 M 546 240 V 266 M 764 240 V 266 M 982 240 V 266" />
+	<circle cx="110" cy="266" r="3" fill="#64748b" />
+	<circle cx="328" cy="266" r="3" fill="#64748b" />
+	<circle cx="546" cy="266" r="3" fill="#64748b" />
+	<circle cx="764" cy="266" r="3" fill="#d97706" />
+	<circle cx="982" cy="266" r="3" fill="#64748b" />
+	<text x="551" y="294" class="monitor-text">
+		Monitor runs, errors, access, and outcomes
+	</text>
 </svg>

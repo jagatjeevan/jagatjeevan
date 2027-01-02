@@ -1,54 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="title desc">
-  <title id="title">Shop relational schema relationships</title>
-  <desc id="desc">One customer can have many orders. Each order has many order items, and each order item references one product.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0 0 8 4 0 8Z" fill="#475569"/>
-    </marker>
-    <style>
-      .table { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 12; }
-      .head { fill: #e2e8f0; }
-      .name { fill: #0f172a; font: 700 17px system-ui, sans-serif; }
-      .field { fill: #334155; font: 14px system-ui, sans-serif; }
-      .relation { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
-      .caption { fill: #475569; font: 13px system-ui, sans-serif; }
-    </style>
-  </defs>
-  <rect width="960" height="330" rx="20" fill="#fff"/>
-  <path class="relation" d="M230 132h95"/>
-  <path class="relation" d="M520 144h80"/>
-  <path class="relation" d="M710 214v55h-372v-28"/>
-  <text class="caption" x="264" y="119">1 to many</text>
-  <text class="caption" x="535" y="130">1 to many</text>
-  <text class="caption" x="520" y="288">each item references one product</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="diagram-title diagram-description">
+	<title id="diagram-title">Shop database relationships</title>
+	<desc id="diagram-description">
+		One customer can have many orders, and each order can have many order items. Each order item
+		references one product, while a product can appear in many order items.
+	</desc>
+	<defs>
+		<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+			<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
+		</filter>
+		<linearGradient id="innerBackground" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ffffff" />
+			<stop offset="100%" stop-color="#f1f5f9" />
+		</linearGradient>
+		<linearGradient id="accentCustomers" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#3b82f6" />
+			<stop offset="100%" stop-color="#60a5fa" />
+		</linearGradient>
+		<linearGradient id="accentOrders" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#4f46e5" />
+			<stop offset="100%" stop-color="#818cf8" />
+		</linearGradient>
+		<linearGradient id="accentItems" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0284c7" />
+			<stop offset="100%" stop-color="#38bdf8" />
+		</linearGradient>
+		<linearGradient id="accentProducts" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0d9488" />
+			<stop offset="100%" stop-color="#2dd4bf" />
+		</linearGradient>
+		<style>
+			.tableName { fill: #1e293b; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 700; text-anchor: middle; }
+			.field { fill: #334155; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12.5px; font-weight: 500; text-anchor: middle; }
+			.relationLabel { fill: #475569; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; font-weight: 600; text-anchor: middle; }
+			.legend { fill: #475569; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 500; text-anchor: middle; }
+		</style>
+	</defs>
 
-  <g>
-    <rect class="table" x="30" y="74" width="200" height="116"/>
-    <path class="head" d="M42 74h176a12 12 0 0 1 12 12v28H30V86a12 12 0 0 1 12-12Z"/>
-    <text class="name" x="48" y="102">customers</text>
-    <text class="field" x="48" y="137">PK customer_id</text>
-    <text class="field" x="48" y="163">name · email</text>
-  </g>
-  <g>
-    <rect class="table" x="325" y="74" width="195" height="116"/>
-    <path class="head" d="M337 74h171a12 12 0 0 1 12 12v28H325V86a12 12 0 0 1 12-12Z"/>
-    <text class="name" x="343" y="102">orders</text>
-    <text class="field" x="343" y="137">PK order_id</text>
-    <text class="field" x="343" y="163">FK customer_id</text>
-  </g>
-  <g>
-    <rect class="table" x="600" y="74" width="220" height="140"/>
-    <path class="head" d="M612 74h196a12 12 0 0 1 12 12v28H600V86a12 12 0 0 1 12-12Z"/>
-    <text class="name" x="618" y="102">order_items</text>
-    <text class="field" x="618" y="137">PK, FK order_id</text>
-    <text class="field" x="618" y="163">PK, FK product_id</text>
-    <text class="field" x="618" y="189">quantity · unit_price</text>
-  </g>
-  <g>
-    <rect class="table" x="245" y="214" width="195" height="104"/>
-    <path class="head" d="M257 214h171a12 12 0 0 1 12 12v28H245v-28a12 12 0 0 1 12-12Z"/>
-    <text class="name" x="263" y="242">products</text>
-    <text class="field" x="263" y="277">PK product_id</text>
-    <text class="field" x="263" y="301">name · price</text>
-  </g>
+	<g transform="translate(30, 50)">
+		<rect x="0" y="0" width="250" height="220" rx="20" fill="none" stroke="#3b82f6" stroke-width="2" />
+		<rect x="10" y="10" width="230" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 226 A 14 14 0 0 1 240 24 Z" fill="url(#accentCustomers)" />
+		<g transform="translate(109, 44)" aria-hidden="true" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eff6ff" stroke="none" />
+			<circle cx="16" cy="12" r="5" />
+			<path d="M6 31v-2a10 10 0 0 1 20 0v2Z" />
+		</g>
+		<text x="125" y="108" class="tableName">customers</text>
+		<path d="M 25 120 H 225" stroke="#cbd5e1" stroke-width="1" />
+		<text x="125" y="146" class="field">PK  customer_id</text>
+		<text x="125" y="172" class="field">name · email</text>
+	</g>
+
+	<g transform="translate(350, 50)">
+		<rect x="0" y="0" width="250" height="220" rx="20" fill="none" stroke="#4f46e5" stroke-width="2" />
+		<rect x="10" y="10" width="230" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 226 A 14 14 0 0 1 240 24 Z" fill="url(#accentOrders)" />
+		<g transform="translate(109, 44)" aria-hidden="true" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eef2ff" stroke="none" />
+			<rect x="8" y="5" width="16" height="22" rx="2" />
+			<path d="M12 12h8M12 17h8M12 22h5" />
+		</g>
+		<text x="125" y="108" class="tableName">orders</text>
+		<path d="M 25 120 H 225" stroke="#cbd5e1" stroke-width="1" />
+		<text x="125" y="146" class="field">PK  order_id</text>
+		<text x="125" y="172" class="field">FK  customer_id</text>
+	</g>
+
+	<g transform="translate(670, 50)">
+		<rect x="0" y="0" width="300" height="220" rx="20" fill="none" stroke="#0284c7" stroke-width="2" />
+		<rect x="10" y="10" width="280" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 276 A 14 14 0 0 1 290 24 Z" fill="url(#accentItems)" />
+		<g transform="translate(134, 44)" aria-hidden="true" stroke="#0284c7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0f9ff" stroke="none" />
+			<rect x="6" y="7" width="20" height="18" rx="2" />
+			<path d="M16 7v18M6 16h20" />
+		</g>
+		<text x="150" y="108" class="tableName">order_items</text>
+		<path d="M 25 120 H 275" stroke="#cbd5e1" stroke-width="1" />
+		<text x="150" y="143" class="field">PK, FK  order_id</text>
+		<text x="150" y="167" class="field">PK, FK  product_id</text>
+		<text x="150" y="191" class="field">quantity · unit_price</text>
+	</g>
+
+	<g transform="translate(670, 340)">
+		<rect x="0" y="0" width="300" height="220" rx="20" fill="none" stroke="#0d9488" stroke-width="2" />
+		<rect x="10" y="10" width="280" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 276 A 14 14 0 0 1 290 24 Z" fill="url(#accentProducts)" />
+		<g transform="translate(134, 44)" aria-hidden="true" stroke="#0d9488" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0fdfa" stroke="none" />
+			<path d="M6 12 16 6l10 6v11l-10 6-10-6Z" />
+			<path d="m6 12 10 6 10-6M16 18v11" />
+		</g>
+		<text x="150" y="108" class="tableName">products</text>
+		<path d="M 25 120 H 275" stroke="#cbd5e1" stroke-width="1" />
+		<text x="150" y="146" class="field">PK  product_id</text>
+		<text x="150" y="172" class="field">name · price</text>
+	</g>
+
+	<path d="M 280 160 L 340 160 M 333 153 L 341 160 L 333 167" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<path d="M 600 160 L 660 160 M 653 153 L 661 160 L 653 167" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<path d="M 670 450 H 630 V 160 H 660 M 653 153 L 661 160 L 653 167" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+	<text x="310" y="134" class="relationLabel">1 to many</text>
+	<text x="635" y="134" class="relationLabel">1 to many</text>
+	<text x="820" y="315" class="relationLabel">1 product to many order items</text>
+	<text x="500" y="588" class="legend">PK = primary key · FK = foreign key</text>
 </svg>

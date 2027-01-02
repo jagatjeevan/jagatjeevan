@@ -1,4 +1,4 @@
-@import '../styles/variables';
+@use './variables' as *;
 $icon-size: 30px;
 $icon-line-height: 3px;
 

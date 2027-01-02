@@ -1,31 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" role="img" aria-labelledby="title desc">
-  <title id="title">Database Foundations course roadmap</title>
-  <desc id="desc">A left-to-right path from database concepts and relational design, through SQL, transactions and performance, to NoSQL and scaling choices.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0 0 8 4 0 8Z" fill="#64748b"/>
-    </marker>
-    <style>
-      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 14; }
-      .label { fill: #0f172a; font: 600 18px system-ui, sans-serif; text-anchor: middle; }
-      .sub { fill: #475569; font: 14px system-ui, sans-serif; text-anchor: middle; }
-      .line { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
-    </style>
-  </defs>
-  <rect width="960" height="250" rx="20" fill="#fff"/>
-  <path class="line" d="M218 124h36"/>
-  <path class="line" d="M450 124h36"/>
-  <path class="line" d="M682 124h36"/>
-  <rect class="box" x="22" y="69" width="196" height="110"/>
-  <text class="label" x="120" y="111">Foundations</text>
-  <text class="sub" x="120" y="139">DBMS · data models</text>
-  <rect class="box" x="254" y="69" width="196" height="110"/>
-  <text class="label" x="352" y="111">Relational design</text>
-  <text class="sub" x="352" y="139">tables · keys · rules</text>
-  <rect class="box" x="486" y="69" width="196" height="110"/>
-  <text class="label" x="584" y="111">SQL in practice</text>
-  <text class="sub" x="584" y="139">CRUD · joins · queries</text>
-  <rect class="box" x="718" y="69" width="220" height="110"/>
-  <text class="label" x="828" y="111">Reliable at scale</text>
-  <text class="sub" x="828" y="139">transactions · tuning · NoSQL</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884 295" width="884" height="295" role="img" aria-labelledby="diagram-title diagram-description">
+	<title id="diagram-title">Database foundations course roadmap</title>
+	<desc id="diagram-description">
+		Four stages progress from foundations and data models through relational design and SQL
+		practice to reliable systems at scale.
+	</desc>
+	<defs>
+		<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+			<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
+		</filter>
+		<linearGradient id="innerBackground" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ffffff" />
+			<stop offset="100%" stop-color="#f1f5f9" />
+		</linearGradient>
+		<linearGradient id="accentFoundations" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#3b82f6" />
+			<stop offset="100%" stop-color="#60a5fa" />
+		</linearGradient>
+		<linearGradient id="accentDesign" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#4f46e5" />
+			<stop offset="100%" stop-color="#818cf8" />
+		</linearGradient>
+		<linearGradient id="accentSql" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0284c7" />
+			<stop offset="100%" stop-color="#38bdf8" />
+		</linearGradient>
+		<linearGradient id="accentScale" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0d9488" />
+			<stop offset="100%" stop-color="#2dd4bf" />
+		</linearGradient>
+		<style>
+			.step { fill: #64748b; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-anchor: middle; text-transform: uppercase; }
+			.title { fill: #1e293b; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14.5px; font-weight: 700; text-anchor: middle; }
+			.sub { fill: #475569; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11.5px; font-weight: 500; text-anchor: middle; }
+		</style>
+	</defs>
+
+	<g transform="translate(20, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentFoundations)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eff6ff" stroke="none" />
+			<path d="M6 11 16 6l10 5-10 5Z" />
+			<path d="m6 16 10 5 10-5M6 21l10 5 10-5" />
+		</g>
+		<text x="90" y="114" class="step">Stage 01</text>
+		<text x="90" y="142" class="title">Foundations</text>
+		<text x="90" y="166" class="sub">DBMS · data models</text>
+	</g>
+	<path d="M 200 130 L 222 130 M 215 123 L 223 130 L 215 137" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+	<g transform="translate(238, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentDesign)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eef2ff" stroke="none" />
+			<rect x="6" y="7" width="20" height="18" rx="2" />
+			<path d="M16 7v18M6 16h20" />
+		</g>
+		<text x="90" y="114" class="step">Stage 02</text>
+		<text x="90" y="142" class="title">Relational design</text>
+		<text x="90" y="166" class="sub">tables · keys · rules</text>
+	</g>
+	<path d="M 418 130 L 440 130 M 433 123 L 441 130 L 433 137" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+	<g transform="translate(456, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentSql)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#0284c7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0f9ff" stroke="none" />
+			<rect x="5" y="7" width="22" height="18" rx="3" />
+			<path d="m10 13 3 3-3 3m7 0h5" />
+		</g>
+		<text x="90" y="114" class="step">Stage 03</text>
+		<text x="90" y="142" class="title">SQL in practice</text>
+		<text x="90" y="166" class="sub">CRUD · joins · queries</text>
+	</g>
+	<path d="M 636 130 L 658 130 M 651 123 L 659 130 L 651 137" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+	<g transform="translate(674, 20)">
+		<rect x="0" y="0" width="180" height="220" rx="20" fill="none" stroke="#0d9488" stroke-width="2" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentScale)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#0d9488" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0fdfa" stroke="none" />
+			<circle cx="16" cy="16" r="10" />
+			<path d="m11 16 4 4 7-8M16 6v3m0 14v3" />
+		</g>
+		<text x="90" y="114" class="step">Stage 04</text>
+		<text x="90" y="142" class="title">Reliable at scale</text>
+		<text x="90" y="160" class="sub">transactions · tuning ·</text>
+		<text x="90" y="177" class="sub">NoSQL</text>
+	</g>
 </svg>

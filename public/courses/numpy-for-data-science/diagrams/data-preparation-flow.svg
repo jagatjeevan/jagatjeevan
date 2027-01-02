@@ -1,43 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 260" role="img" aria-labelledby="title description">
-  <title id="title">A NumPy data preparation workflow</title>
-  <desc id="description">A practical array workflow checks shape and type, selects and cleans observations, applies vectorized transformations, then summarizes and validates results.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#536878"/>
-    </marker>
-    <style>
-      .canvas { fill: #f3f6f7; }
-      .node { fill: #fff; stroke: #536878; stroke-width: 2; rx: 14; }
-      .accent { fill: #e7f6f1; stroke: #27765e; stroke-width: 2; rx: 14; }
-      .title { font: 600 18px system-ui, sans-serif; fill: #172b3a; text-anchor: middle; }
-      .text { font: 15px system-ui, sans-serif; fill: #344c5d; text-anchor: middle; }
-      .line { stroke: #536878; stroke-width: 2.5; marker-end: url(#arrow); }
-    </style>
-  </defs>
-  <rect class="canvas" width="980" height="260" rx="20"/>
-  <rect class="node" x="25" y="75" width="165" height="105"/>
-  <text class="title" x="107" y="116">Array data</text>
-  <text class="text" x="107" y="144">observations × features</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1102 295" width="1102" height="295" role="img" aria-labelledby="diagram-title diagram-description">
+	<title id="diagram-title">A NumPy data preparation workflow</title>
+	<desc id="diagram-description">
+		A practical array workflow checks shape and type, selects and cleans observations, applies
+		vectorized transformations, then summarizes and validates results.
+	</desc>
+	<defs>
+		<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+			<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
+		</filter>
+		<linearGradient id="innerBackground" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ffffff" />
+			<stop offset="100%" stop-color="#f1f5f9" />
+		</linearGradient>
+		<linearGradient id="transformBackground" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#f0fdfa" />
+			<stop offset="100%" stop-color="#ccfbf1" />
+		</linearGradient>
+		<linearGradient id="accentArray" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#3b82f6" />
+			<stop offset="100%" stop-color="#60a5fa" />
+		</linearGradient>
+		<linearGradient id="accentInspect" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#4f46e5" />
+			<stop offset="100%" stop-color="#818cf8" />
+		</linearGradient>
+		<linearGradient id="accentClean" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0284c7" />
+			<stop offset="100%" stop-color="#38bdf8" />
+		</linearGradient>
+		<linearGradient id="accentTransform" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#0d9488" />
+			<stop offset="100%" stop-color="#2dd4bf" />
+		</linearGradient>
+		<linearGradient id="accentSummarize" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#3b82f6" />
+			<stop offset="100%" stop-color="#60a5fa" />
+		</linearGradient>
+		<style>
+			.step { fill: #64748b; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-anchor: middle; text-transform: uppercase; }
+			.title { fill: #1e293b; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14.5px; font-weight: 700; text-anchor: middle; }
+			.sub { fill: #475569; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11.5px; font-weight: 500; text-anchor: middle; }
+			.caption { fill: #334155; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13.5px; font-weight: 500; text-anchor: middle; }
+		</style>
+	</defs>
 
-  <rect class="node" x="225" y="75" width="165" height="105"/>
-  <text class="title" x="307" y="116">Inspect</text>
-  <text class="text" x="307" y="144">shape • dtype • missing</text>
+	<g transform="translate(20, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentArray)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eff6ff" stroke="none" />
+			<rect x="7" y="7" width="18" height="18" rx="2" />
+			<path d="M16 7v18M7 16h18" />
+		</g>
+		<text x="90" y="114" class="step">Step 01</text>
+		<text x="90" y="142" class="title">Array data</text>
+		<text x="90" y="166" class="sub">observations × features</text>
+	</g>
+	<path d="M 200 130 L 222 130 M 215 123 L 223 130 L 215 137" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
-  <rect class="node" x="425" y="75" width="165" height="105"/>
-  <text class="title" x="507" y="116">Select and clean</text>
-  <text class="text" x="507" y="144">mask the intended rows</text>
+	<g transform="translate(238, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentInspect)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eef2ff" stroke="none" />
+			<circle cx="14" cy="14" r="8" />
+			<path d="m20 20 6 6" />
+		</g>
+		<text x="90" y="114" class="step">Step 02</text>
+		<text x="90" y="142" class="title">Inspect</text>
+		<text x="90" y="166" class="sub">shape · dtype · missing</text>
+	</g>
+	<path d="M 418 130 L 440 130 M 433 123 L 441 130 L 433 137" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
-  <rect class="accent" x="625" y="75" width="165" height="105"/>
-  <text class="title" x="707" y="116">Transform</text>
-  <text class="text" x="707" y="144">vectorize and broadcast</text>
+	<g transform="translate(456, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentClean)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#0284c7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#f0f9ff" stroke="none" />
+			<path d="M7 8h18l-7 8v7l-4 2v-9z" />
+			<path d="m16 13 3 3 5-6" />
+		</g>
+		<text x="90" y="114" class="step">Step 03</text>
+		<text x="90" y="142" class="title">Select and clean</text>
+		<text x="90" y="166" class="sub">mask the intended rows</text>
+	</g>
+	<path d="M 636 130 L 658 130 M 651 123 L 659 130 L 651 137" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
-  <rect class="node" x="825" y="75" width="130" height="105"/>
-  <text class="title" x="890" y="116">Summarize</text>
-  <text class="text" x="890" y="144">check outputs</text>
+	<g transform="translate(674, 20)">
+		<path d="M 180 95 L 180 20 A 20 20 0 0 0 160 0 H 20 A 20 20 0 0 0 0 20 V 200 A 20 20 0 0 0 20 220 H 160 A 20 20 0 0 0 180 200 V 125" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#transformBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentTransform)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#0d9488" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#ffffff" stroke="none" />
+			<path d="M6 12h20m-5-5 5 5-5 5M26 21H6m5-5-5 5 5 5" />
+		</g>
+		<text x="90" y="114" class="step">Step 04</text>
+		<text x="90" y="142" class="title">Transform</text>
+		<text x="90" y="166" class="sub">vectorize and broadcast</text>
+	</g>
+	<path d="M 854 130 L 876 130 M 869 123 L 877 130 L 869 137" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
-  <path class="line" d="M190 127 H217"/>
-  <path class="line" d="M390 127 H417"/>
-  <path class="line" d="M590 127 H617"/>
-  <path class="line" d="M790 127 H817"/>
-  <text class="text" x="490" y="220">At every step, check that the resulting shape matches the question.</text>
+	<g transform="translate(892, 20)">
+		<rect x="0" y="0" width="180" height="220" rx="20" fill="none" stroke="#3b82f6" stroke-width="2" />
+		<rect x="10" y="10" width="160" height="200" rx="14" fill="url(#innerBackground)" filter="url(#cardShadow)" />
+		<path d="M 10 24 A 14 14 0 0 1 24 10 H 156 A 14 14 0 0 1 170 24 Z" fill="url(#accentSummarize)" />
+		<g transform="translate(74, 44)" aria-hidden="true" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="16" cy="16" r="22" fill="#eff6ff" stroke="none" />
+			<path d="M7 26V9m0 17h19M11 22v-5h4v5m3 0V12h4v10m3 0v-8h4" />
+		</g>
+		<text x="90" y="114" class="step">Step 05</text>
+		<text x="90" y="142" class="title">Summarize</text>
+		<text x="90" y="166" class="sub">check outputs</text>
+	</g>
+
+	<text x="551" y="272" class="caption">
+		At every step, check that the resulting shape matches the question.
+	</text>
 </svg>

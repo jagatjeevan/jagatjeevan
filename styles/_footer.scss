@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use './variables' as *;
+
 @keyframes beatHeart {
   0% {
     transform: scale(1);
@@ -5,7 +8,7 @@
   }
   25% {
     transform: scale(1.1);
-    color: lighten($heart-beat-color, 10%);
+    color: color.adjust($heart-beat-color, $lightness: 10%);
   }
   40% {
     transform: scale(1);
@@ -13,7 +16,7 @@
   }
   60% {
     transform: scale(1.1);
-    color: lighten($heart-beat-color, 10%);
+    color: color.adjust($heart-beat-color, $lightness: 10%);
   }
   100% {
     transform: scale(1);
